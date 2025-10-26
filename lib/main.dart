@@ -1,58 +1,63 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(TodoApp());
+  runApp(MyApp());
 }
 
-class TodoApp extends StatefulWidget {
-  @override
-  _TodoAppState createState() => _TodoAppState();
-}
-
-class _TodoAppState extends State<TodoApp> {
-  final List<String> _todos = [] ;
-
-  void _addTodoItem(String task) {
-    if(task.isNotEmpty){
-      setState(() {
-        _todos.add(task);
-      });
-    }
-  }
-
-  void _removeTodoItem(int index){
-    setState(() {
-      _todos.removeAt(index);
-    });
-  }
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
         appBar: AppBar(
-          title: Text('Simple To-Do App'),
+          title: Text('User Profile'),
         ),
         body: Column(
-          children: <Widget>[
-            TextField(
-              onSubmitted: _addTodoItem,
-              decoration: InputDecoration(
-                  labelText: 'Enter a new task'
+          children: [
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.all(20),
+              color: Colors.blueAccent,
+              child: Column(
+                children: [
+                  CircleAvatar(
+                    radius: 50,
+                    backgroundImage: Image.asset('pic/profilePic.png').image,
+                  ),
+                  SizedBox(height: 10),
+                  Text(
+                    'John Doe',
+                    style: TextStyle(fontSize: 16, color: Colors.white70),
+                  ),
+                  Text(
+                    'SoftWare Developer',
+                    style: TextStyle(fontSize: 16, color: Colors.white70),
+                  ),
+                ],
               ),
             ),
-            Expanded(
-                child: ListView.builder(
-                  itemCount: _todos.length,
-                  itemBuilder: (context, index){
-                    return ListTile(
-                      title: Text(_todos[index]),
-                      trailing: IconButton(
-                          onPressed: () => _removeTodoItem(index),
-                          icon: const Icon(Icons.delete)),
-                    );
-                  } ,
-                )
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Email'),
+                  Text('John.doe@example.com'),
+                ],
+              ),
+            ),
+            Divider(),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Phone'),
+                  Text('+1234567890'),
+                ],
+              ),
             )
           ],
         ),
