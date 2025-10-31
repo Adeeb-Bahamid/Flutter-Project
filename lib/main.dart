@@ -1,56 +1,63 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const ProductListing());
+  runApp(const Myprofile());
 }
 
-class ProductListing extends StatelessWidget {
-  const ProductListing({super.key});
+class Myprofile extends StatelessWidget {
+  const Myprofile({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
         appBar: AppBar(
-          title: const Text('ProductListing'),
-          backgroundColor: Colors.blue,
-          ),
-          body: Column(
-            children: [
-              Container(
-
-                child: Center(
-                  child: Row(
+          title: const Text('CV',style: TextStyle(color: Colors.white),),
+          backgroundColor: const Color.fromARGB(255, 2, 130, 235),
+        ),
+        body: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              color: Colors.blueGrey,
+              child: Column(
+                children: [
+                  SizedBox(height: 10,),
+                  CircleAvatar(
+                    radius: 50,
+                    backgroundImage: Image.asset('images/profile.jpg').image,
+                  ),
+                  Divider(),
+                  Text('أديب شوقي باحميد'),
+                  Divider(),
+                  Text('Devloper'),
+                  Divider(),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Expanded(
-                        child: SizedBox(
-                          height: 100,
-                          child: ListView(
-                          children: [
-                           ListTile(
-                              leading: Container(
-                                color: Colors.pink,
-                                padding: EdgeInsets.all(10.0),
-                                child: Text("iPhone",style: TextStyle(fontSize: 24,color: Colors.white))
-                             ),
-                            title:const Center(
-                               child: Text(''),
-                            ),
-                            subtitle: const Center(
-                              child: Text('lkjfsdjklsdfkljfsdakjlsdfkjlsdfkjlsfd'),
-                            ),
-                           )
-                           ],
-                          ),
-                        )
-                      )
-                      
+                      Text('Email: '),
+                      Text('adeeb@gmail.com')
+                    ],
+                  ),
+                  Divider(),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text('Phone: '),
+                      Text('778568555')
+                    ],
+                  ),
+                  Divider(),
+                  Column(
+                    children: [
+                      Text('Skils'),
                     ],
                   )
-                ),
+                ],
               ),
-            ],
-          ),
+            )
+          ],
+        ),
       ),
     );
   }
