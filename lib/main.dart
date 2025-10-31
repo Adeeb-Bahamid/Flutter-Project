@@ -1,56 +1,75 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const ProductListing());
+  runApp(const MyWidget());
 }
 
-class ProductListing extends StatelessWidget {
-  const ProductListing({super.key});
+class MyWidgetless extends StatelessWidget {
+  const MyWidgetless({super.key});
 
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp();
+  }
+}
+
+class MyWidget extends StatefulWidget {
+  const MyWidget({super.key});
+
+  @override
+  State<MyWidget> createState() => _MyWidgetState();
+}
+
+class _MyWidgetState extends State<MyWidget> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
         appBar: AppBar(
-          title: const Text('ProductListing'),
-          backgroundColor: Colors.blue,
-          ),
-          body: Column(
+          title: Text('AppBar'),
+          backgroundColor: Colors.blueAccent,
+        ),
+        drawer: Drawer(
+          child: ListView(
             children: [
-              Container(
-
-                child: Center(
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: SizedBox(
-                          height: 100,
-                          child: ListView(
-                          children: [
-                           ListTile(
-                              leading: Container(
-                                color: Colors.pink,
-                                padding: EdgeInsets.all(10.0),
-                                child: Text("iPhone",style: TextStyle(fontSize: 24,color: Colors.white))
-                             ),
-                            title:const Center(
-                               child: Text(''),
-                            ),
-                            subtitle: const Center(
-                              child: Text('lkjfsdjklsdfkljfsdakjlsdfkjlsdfkjlsfd'),
-                            ),
-                           )
-                           ],
-                          ),
-                        )
-                      )
-                      
-                    ],
-                  )
-                ),
+              ListTile(
+                leading: Icon(Icons.home),
+                title: Text('Home'),
               ),
+              ListTile(
+                leading: Icon(Icons.person),
+                title: Text('Person'),
+              )
             ],
           ),
+        ),
+        body: Center(
+          child: Container(
+            child: Column(
+              children: [
+                Text('this is Column'),
+                Row(
+                  children: [
+                    Column(
+                      children: [
+                      Center(
+                      child: Text('this is Row', style: TextStyle(fontSize: 24, color: Colors.blue),)
+                    )
+                      ]
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Center(
+                      child: Text('this is Row', style: TextStyle(fontSize: 24, color: Colors.blue),)
+                    )
+                  ],
+                )
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -63,62 +82,55 @@ class ProductListing extends StatelessWidget {
 
 
 
-
-
-
-// class TodoApp extends StatefulWidget {
-//   @override
-//   _TodoAppState createState() => _TodoAppState();
-// }
-
-// class _TodoAppState extends State<TodoApp> {
-//   final List<String> _todos = [] ;
-
-//   void _addTodoItem(String task) {
-//     if(task.isNotEmpty){
-//       setState(() {
-//         _todos.add(task);
-//       });
-//     }
-//   }
-
-//   void _removeTodoItem(int index){
-//     setState(() {
-//       _todos.removeAt(index);
-//     });
-//   }
+// class ProductListing extends StatelessWidget {
+//   const ProductListing({super.key});
 
 //   @override
 //   Widget build(BuildContext context) {
 //     return MaterialApp(
 //       home: Scaffold(
 //         appBar: AppBar(
-//           title: Text('Simple To-Do App'),
-//         ),
-//         body: Column(
-//           children: <Widget>[
-//             TextField(
-//               onSubmitted: _addTodoItem,
-//               decoration: InputDecoration(
-//                   labelText: 'Enter a new task'
+//           title: const Text('ProductListing'),
+//           backgroundColor: Colors.blue,
+//           ),
+//           body: Column(
+//             children: [
+//               Container(
+
+//                 child: Center(
+//                   child: Row(
+//                     children: [
+//                       Expanded(
+//                         child: SizedBox(
+//                           height: 100,
+//                           child: ListView(
+//                           children: [
+//                            ListTile(
+//                               leading: Container(
+//                                 color: Colors.pink,
+//                                 padding: EdgeInsets.all(10.0),
+//                                 child: Text("iPhone",style: TextStyle(fontSize: 24,color: Colors.white))
+//                              ),
+//                             title:const Center(
+//                                child: Text(''),
+//                             ),
+//                             subtitle: const Center(
+//                               child: Text('lkjfsdjklsdfkljfsdakjlsdfkjlsdfkjlsfd'),
+//                             ),
+//                            )
+//                            ],
+//                           ),
+//                         )
+//                       )
+                      
+//                     ],
+//                   )
+//                 ),
 //               ),
-//             ),
-//             Expanded(
-//                 child: ListView.builder(
-//                   itemCount: _todos.length,
-//                   itemBuilder: (context, index){
-//                     return ListTile(
-//                       title: Text(_todos[index]),
-//                       trailing: IconButton(
-//                           onPressed: () => _removeTodoItem(index),
-//                           icon: const Icon(Icons.delete)),
-//                     );
-//                   } ,
-//                 )
-//             )
-//           ],
-//         ),
+//             ],
+//           ),
 //       ),
 //     );
 //   }
 // }
+
