@@ -17,10 +17,6 @@ class _MyAppState extends State<MyApp> {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('BottomNaveigationBar' ,style: TextStyle(color: Colors.white),),
-          backgroundColor: Colors.blueAccent,
-          ),
           body: const Indexpage(),
       ),
     );

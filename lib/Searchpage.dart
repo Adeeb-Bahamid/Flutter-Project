@@ -7,15 +7,15 @@ class Searchpage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.search,size: 30,color: Colors.deepPurple,),
-          SizedBox(height: 20,),
-          Text('Search',style: TextStyle(fontSize: 24,color: Colors.deepPurple),)
-        ],
-      ),
+    return  ListView.builder(
+      itemCount: 5,
+      itemBuilder: (context, index) {
+        return ListTile(
+          title: Text('العنصر رقم ${index + 1}'),
+          subtitle: Text('تفاصيل العنصر ${index + 1}'),
+          leading: Icon(Icons.search),
+        );
+      },
     );
   }
 }
